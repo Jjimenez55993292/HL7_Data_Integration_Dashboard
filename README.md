@@ -19,9 +19,46 @@ It demonstrates:
 
 ## Integration Scenarios Included
 
+The project includes multiple example workflows to show broader standards awareness and system understanding:
+
 1. Bedside Monitor -> HL7 ORU^R01 -> Integration Engine -> EHR Flowsheet
 2. Lab Analyzer -> HL7 ORU^R01 -> Integration Engine -> Lab Results View
 3. Radiology Order -> FHIR ServiceRequest -> Integration Engine -> Imaging Worklist View
+
+These scenarios help demonstrate familiarity with common healthcare interoperability concepts such as:
+
+- HL7 v2 messaging
+- FHIR resources
+- clinical observations and orders
+- interface mapping and validation
+- routing logic
+- audit and traceability concepts
+
+## Project Structure
+
+```text
+integration_dashboard_project_with_readme/
+├── app.py
+├── README.md
+├── requirements.txt
+├── config/
+│   └── settings.py
+├── data/
+│   ├── sample_patients.py
+│   └── sample_results.py
+├── db/
+│   └── database.py
+├── models/
+│   └── message_models.py
+├── services/
+│   ├── engine_service.py
+│   ├── fhir_service.py
+│   ├── hl7_service.py
+│   └── simulation_service.py
+└── ui/
+    ├── components.py
+    └── pages.py
+```
 
 ## Key Features
 
@@ -41,12 +78,14 @@ It demonstrates:
 - Streamlit
 - SQLite
 - Pandas
-- Docker
-- Fly.io deployment configuration
 
-## Local Run
+## How to Run
 
-### 1. Create and activate a virtual environment
+### 1. Open the project folder
+
+Use the folder directly or unzip the archive first.
+
+### 2. Create and activate a virtual environment
 
 Windows PowerShell:
 
@@ -62,121 +101,45 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
-### 2. Install dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Start the Streamlit app
+### 4. Start the Streamlit app
 
 ```bash
 streamlit run app.py
 ```
 
-### 4. Open the app
+### 5. Open the local app in your browser
+
+Typical local address:
 
 ```text
 http://localhost:8501
 ```
 
-## Fly.io Deployment
+## How to Use the Dashboard
 
-This project now includes:
+1. Launch the app.
+2. Select an integration scenario.
+3. Generate a sample transaction or start the simulation.
+4. Review the source data, database layer, generated message, engine processing, downstream view, and rolling patient trend charts.
+5. Use the workflow sections to explain the end-to-end data movement.
 
-- `Dockerfile`
-- `fly.toml`
-- `start.sh`
-- `.dockerignore`
+## What This Project Demonstrates
 
-### 1. Install flyctl
+This project helps communicate understanding of:
 
-macOS with Homebrew:
-
-```bash
-brew install flyctl
-```
-
-Linux:
-
-```bash
-curl -L https://fly.io/install.sh | sh
-```
-
-Windows PowerShell:
-
-```powershell
-pwsh -Command "iwr https://fly.io/install.ps1 -useb | iex"
-```
-
-### 2. Sign in to Fly.io
-
-```bash
-fly auth signup
-```
-
-or
-
-```bash
-fly auth login
-```
-
-### 3. Deploy from the project folder
-
-```bash
-fly launch
-```
-
-If Fly detects the existing `fly.toml`, keep it and continue.
-
-Then deploy:
-
-```bash
-fly deploy
-```
-
-### 4. Open the deployed app
-
-```bash
-fly apps open
-```
-
-### 5. Check status
-
-```bash
-fly status
-```
-
-## Important Fly.io Notes
-
-- The app is configured to listen on `0.0.0.0:8080` through `start.sh`, which matches the `internal_port = 8080` value in `fly.toml`.
-- The included `fly.toml` uses a Dockerfile-based deployment.
-- By default, SQLite will work, but data stored on the root filesystem can be lost on redeploy or restart.
-- If you want the SQLite database to persist, create a Fly volume and uncomment the `[mounts]` section in `fly.toml`.
-
-## Optional Persistent SQLite Setup
-
-Create a volume:
-
-```bash
-fly volumes create hl7_data --region lax --size 1
-```
-
-Then uncomment this section in `fly.toml`:
-
-```toml
-[mounts]
-  source = "hl7_data"
-  destination = "/data"
-```
-
-The app already uses:
-
-```text
-DB_PATH=/data/integration_demo.db
-```
-
-so once the volume is mounted, the database file will persist across deploys and restarts.
+- source system data capture
+- message formatting
+- validation and transformation concepts
+- interface engine flow
+- downstream application consumption
+- logging and traceability
+- modular Python application design
 
 ## Suggested Talking Points
 
@@ -187,7 +150,16 @@ When presenting this project, you can explain:
 - how a database layer can support persistence, auditing, or troubleshooting
 - how downstream systems consume structured clinical data
 - the difference between an HL7 v2 result workflow and a FHIR-based order workflow
-- how the same dashboard can be containerized and deployed to the cloud for demonstration
+- how this demo could be extended with ACK/NACK handling, retries, error queues, and channel configuration
+
+## Possible Future Enhancements
+
+- ACK and NACK simulation
+- retry queue and failed message handling
+- interface mapping configuration screen
+- message search and audit filters
+- dashboard analytics for volume and failures
+- exportable logs and reports
 
 ## Notes
 
